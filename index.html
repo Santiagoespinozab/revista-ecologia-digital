@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SANTIAGO ESPINOZA REVISTA DIGITAL-EDP SUMATIVA I</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lora:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gd:#173D2B;--gm:#2A6049;--gl:#4A9070;
+  --gold:#C8A84B;--goldl:#E2C97E;
+  --cream:#F6F2E8;--creamd:#EDE8D8;
+  --td:#1A1A1A;--tm:#3D3D3D;--tl:#6B6B6B;--w:#FFFFFF;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  background:#1c1c1c;
+  font-family:'Lora',serif;
+  display:flex;flex-direction:column;align-items:center;
+  padding:28px 16px 120px;
+  min-height:100vh;
+}
+
+/* ── NAV BAR ── */
+#nav{
+  position:fixed;bottom:0;left:0;right:0;
+  height:68px;
+  background:rgba(8,8,8,0.96);
+  backdrop-filter:blur(12px);
+  border-top:1px solid rgba(200,168,75,0.25);
+  display:flex;align-items:center;justify-content:center;
+  gap:20px;z-index:999;
+}
+.nbtn{
+  width:42px;height:42px;border-radius:50%;
+  border:1px solid rgba(200,168,75,0.45);
+  background:transparent;color:var(--gold);
+  font-size:17px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:.2s;font-family:'Montserrat',sans-serif;
+}
+.nbtn:hover{background:rgba(200,168,75,.12);border-color:var(--gold);}
+.nbtn:disabled{opacity:.2;cursor:default;}
+#pctr{
+  font-family:'Montserrat',sans-serif;
+  font-size:10px;letter-spacing:3px;
+  color:rgba(200,168,75,.8);text-transform:uppercase;
+  min-width:130px;text-align:center;
+}
+#pthumbs{
+  display:flex;gap:3px;max-width:380px;
+  overflow-x:auto;scrollbar-width:none;
+}
+#pthumbs::-webkit-scrollbar{display:none;}
+.th{
+  width:26px;height:34px;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.1);border-radius:2px;
+  cursor:pointer;flex-shrink:0;transition:.2s;
+  font-family:'Montserrat',sans-serif;font-size:7px;
+  color:rgba(255,255,255,.3);
+  display:flex;align-items:center;justify-content:center;
+}
+.th.on{border-color:var(--gold);background:rgba(200,168,75,.2);color:var(--gold);}
+.th:hover:not(.on){background:rgba(255,255,255,.12);}
+
+/* ── MAGAZINE WRAPPER ── */
+#mag{perspective:1400px;}
+
+/* ── PAGE ── */
+.page{
+  width:816px;height:1056px;
+  position:relative;overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.04);
+  border-radius:2px;
+  display:none;
+}
+.page.on{display:block;}
+.fi{animation:fi .5s cubic-bezier(.23,1,.32,1) both;}
+.fo{animation:fo .28s ease-in both;}
+@keyframes fi{
+  from{opacity:0;transform:perspective(1400px) rotateY(-10deg) scale(.97);}
+  to  {opacity:1;transform:perspective(1400px) rotateY(0deg)   scale(1);}
+}
+@keyframes fo{
+  from{opacity:1;transform:perspective(1400px) rotateY(0deg)  scale(1);}
+  to  {opacity:0;transform:perspective(1400px) rotateY(12deg) scale(.97);}
+}
+@keyframes fiR{
+  from{opacity:0;transform:perspective(1400px) rotateY(10deg) scale(.97);}
+  to  {opacity:1;transform:perspective(1400px) rotateY(0deg)  scale(1);}
+}
+
+/* ── SHARED COMPONENTS ── */
+.slabel{font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:5px;color:var(--gold);text-transform:uppercase;margin-bottom:8px;}
+.stitle{font-family:'Playfair Display',serif;font-size:44px;font-weight:900;line-height:1;color:var(--gd);margin-bottom:6px;}
+.srule{width:56px;height:3px;background:var(--gold);margin:16px 0 30px;}
+.pnbadge{position:absolute;bottom:26px;left:64px;font-family:'Montserrat',sans-serif;font-size:9px;letter-spacing:3px;color:var(--tl);text-transform:uppercase;}
+
+/* ════════════════════════════════
+   P1 — PORTADA
+════════════════════════════════ */
+.p1{background:var(--gd);}
+.p1 .tex{position:absolute;inset:0;background:radial-gradient(ellipse 120% 80% at 80% 20%,rgba(74,144,112,.25),transparent 60%),radial-gradient(ellipse 60% 100% at 10% 90%,rgba(200,168,75,.12),transparent 60%);}
+.p1 .topbar{position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--gold),var(--goldl),var(--gold));}
+.p1 .circ{position:absolute;border-radius:50%;border:1px solid rgba(200,168,75,.18);}
+.p1 .hdr{position:absolute;top:30px;left:0;right:0;text-align:center;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:6px;color:var(--gold);text-transform:uppercase;}
+.p1 .center{position:absolute;top:50%;left:50%;transform:translate(-50%,-54%);text-align:center;width:90%;}
+.p1 .vol{font-family:'Montserrat',sans-serif;font-size:9px;font-weight:600;letter-spacing:5px;color:rgba(200,168,75,.7);text-transform:uppercase;margin-bottom:16px;}
+.p1 .title{font-family:'Playfair Display',serif;font-size:94px;font-weight:900;line-height:.9;color:var(--w);letter-spacing:-2px;}
+.p1 .title span{color:var(--gold);}
+.p1 .div{width:76px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:26px auto;}
+.p1 .sub{font-family:'Playfair Display',serif;font-size:18px;font-weight:400;font-style:italic;color:rgba(255,255,255,.85);line-height:1.5;}
+.p1 .tag{font-family:'Montserrat',sans-serif;font-size:9px;font-weight:300;letter-spacing:3px;color:rgba(255,255,255,.4);text-transform:uppercase;margin-top:12px;}
+.p1 .foot{position:absolute;bottom:0;left:0;right:0;padding:26px 48px;border-top:1px solid rgba(200,168,75,.3);display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.25);}
+.p1 .foot .nm{font-family:'Playfair Display',serif;font-size:16px;color:var(--w);font-weight:700;}
+.p1 .foot .dt{font-family:'Montserrat',sans-serif;font-size:9px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-top:4px;}
+.p1 .foot .uni{font-family:'Montserrat',sans-serif;font-size:9px;letter-spacing:1.5px;color:rgba(255,255,255,.5);text-transform:uppercase;line-height:1.8;text-align:right;}
+
+/* ════════════════════════════════
+   P2 — ÍNDICE
+════════════════════════════════ */
+.p2{background:var(--cream);}
+.p2 .sb{position:absolute;left:0;top:0;bottom:0;width:8px;background:linear-gradient(180deg,var(--gd),var(--gl));}
+.p2 .ta{position:absolute;top:0;left:8px;right:0;height:4px;background:var(--gold);}
+.p2 .inner{padding:56px 60px 56px 70px;}
+.titem{display:flex;align-items:baseline;margin-bottom:14px;gap:10px;}
+.tnum{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--gold);min-width:42px;line-height:1;}
+.tdots{flex:1;border-bottom:1px dotted #bbb;margin-bottom:4px;}
+.tinfo{flex:1;}
+.ttitle{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--gd);text-transform:uppercase;letter-spacing:.5px;}
+.tsub{font-family:'Lora',serif;font-size:10px;color:var(--tl);font-style:italic;margin-top:2px;}
+.tpage{font-family:'Montserrat',sans-serif;font-size:18px;font-weight:800;color:var(--gm);min-width:30px;text-align:right;}
+
+/* ════════════════════════════════
+   P3 — DIRECTORIO
+════════════════════════════════ */
+.p3{background:var(--w);}
+.p3 .hband{background:var(--gd);padding:50px 64px 38px;}
+.p3 .hband .slabel{color:var(--goldl);}
+.p3 .hband .stitle{color:var(--w);font-size:40px;}
+.p3 .hband .srule{background:var(--gold);}
+.p3 .body{padding:40px 64px;}
+.dcard{background:var(--cream);border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:26px 30px;margin-bottom:22px;}
+.drole{font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:9px;}
+.dname{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--gd);}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;}
+.dfield{font-family:'Lora',serif;font-size:12px;color:var(--tm);}
+.dfield strong{font-family:'Montserrat',sans-serif;font-size:10px;color:var(--gd);font-weight:700;display:block;margin-bottom:2px;letter-spacing:.5px;}
+.drow{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.dinst{background:var(--gd);border-radius:8px;padding:22px 26px;color:var(--w);}
+.dinst .drole{color:var(--goldl);}
+.dinst .dname{font-size:14px;color:var(--w);}
+.dinst .dfield{color:rgba(255,255,255,.75);}
+.dinst .dfield strong{color:var(--goldl);}
+
+/* ════════════════════════════════
+   P4 — EDITORIAL
+════════════════════════════════ */
+.p4{background:var(--cream);}
+.p4 .bgw{position:absolute;bottom:-40px;right:-20px;font-family:'Playfair Display',serif;font-size:260px;font-weight:900;line-height:1;color:rgba(42,96,73,.04);user-select:none;pointer-events:none;}
+.p4 .inner{padding:56px 64px;height:100%;position:relative;z-index:1;}
+.equote{background:var(--gd);border-radius:12px;padding:34px 38px;margin:26px 0 32px;position:relative;}
+.equote::before{content:'\201C';position:absolute;top:-18px;left:26px;font-family:'Playfair Display',serif;font-size:92px;color:var(--gold);line-height:1;}
+.equote p{font-family:'Playfair Display',serif;font-size:17px;font-style:italic;color:var(--w);line-height:1.6;margin-top:18px;}
+.equote cite{display:block;margin-top:14px;font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;font-style:normal;}
+.ebody p{font-family:'Lora',serif;font-size:13.5px;color:var(--tm);line-height:1.85;text-align:justify;margin-bottom:14px;}
+.ebody p::first-letter{font-family:'Playfair Display',serif;font-size:50px;font-weight:700;color:var(--gd);float:left;line-height:.8;margin-right:8px;margin-top:4px;}
+.esig{margin-top:22px;text-align:right;}
+.esig .sn{font-family:'Playfair Display',serif;font-size:17px;color:var(--gd);font-style:italic;}
+.esig .sr{font-family:'Montserrat',sans-serif;font-size:9px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-top:4px;}
+
+/* ════════════════════════════════
+   P5 — FUNDAMENTOS TEÓRICOS + INTRODUCCIÓN
+════════════════════════════════ */
+.p5{background:var(--w);}
+.p5 .top{height:210px;background:linear-gradient(160deg,var(--gd) 0%,var(--gm) 60%,var(--gl) 100%);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:0 64px 30px;}
+.p5 .top .slabel{color:var(--goldl);position:relative;z-index:1;}
+.p5 .top .stitle{color:var(--w);font-size:38px;position:relative;z-index:1;}
+.p5 .top .srule{background:var(--gold);position:relative;z-index:1;margin-bottom:0;}
+.p5 .body{padding:22px 64px 18px;}
+.p5 .body p{font-family:'Lora',serif;font-size:12.5px;color:var(--tm);line-height:1.8;text-align:justify;margin-bottom:10px;}
+.ihl{background:var(--cream);border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:14px 18px;margin:6px 0 10px;}
+.ihl p{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;color:var(--gd);line-height:1.6;margin:0;}
+.topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:4px;}
+.topic-item{background:var(--cream);border-radius:6px;padding:8px 12px;display:flex;align-items:center;gap:9px;}
+.topic-item .tico{font-size:17px;}
+.topic-item .ttxt{font-family:'Montserrat',sans-serif;font-size:9.5px;font-weight:700;color:var(--gd);text-transform:uppercase;letter-spacing:.5px;line-height:1.4;}
+
+/* Timeline historia de la ecología */
+.ecotime{display:flex;gap:0;margin:8px 0 12px;}
+.etmitem{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;padding:0 4px;}
+.etmitem:not(:last-child)::after{content:'›';position:absolute;right:-7px;top:16px;color:var(--gold);font-size:18px;font-weight:900;z-index:2;}
+.etmyr{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:800;color:var(--w);background:var(--gd);border-radius:14px;padding:3px 9px;margin-bottom:6px;display:inline-block;}
+.etmtxt{font-family:'Lora',serif;font-size:10px;color:var(--tm);line-height:1.5;}
+
+/* Conceptos clave */
+.ecoconcepts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:8px 0 10px;}
+.ecocon{background:var(--cream);border-radius:10px;padding:12px 11px;border-top:3px solid var(--gm);}
+.ecoico{font-size:20px;margin-bottom:5px;}
+.econm{font-family:'Montserrat',sans-serif;font-size:9.5px;font-weight:700;color:var(--gd);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;}
+.ecodesc{font-family:'Lora',serif;font-size:10.5px;color:var(--tm);line-height:1.55;}
+
+/* ════════════════════════════════
+   P6 — CAMBIO CLIMÁTICO GLOBAL
+════════════════════════════════ */
+.p6{background:var(--cream);}
+.p6 .inner{padding:50px 64px;}
+.devh{display:flex;gap:22px;align-items:flex-start;margin-bottom:24px;}
+.devn{font-family:'Playfair Display',serif;font-size:82px;font-weight:900;color:rgba(42,96,73,.07);line-height:1;flex-shrink:0;margin-top:-10px;}
+.devht{flex:1;}
+.p6 .body-txt{font-family:'Lora',serif;font-size:13px;color:var(--tm);line-height:1.82;text-align:justify;margin-bottom:18px;}
+.causes-g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;margin:4px 0 18px;}
+.ccard{background:var(--w);border-radius:10px;padding:15px 13px;border-top:3px solid var(--gm);box-shadow:0 2px 8px rgba(0,0,0,.06);}
+.ccard .cico{font-size:22px;margin-bottom:7px;}
+.ccard .ctit{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;color:var(--gd);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;}
+.ccard .cdesc{font-family:'Lora',serif;font-size:11px;color:var(--tm);line-height:1.6;}
+.dban{background:var(--gd);border-radius:10px;padding:17px 22px;display:flex;gap:0;align-items:center;}
+.dstat{text-align:center;flex:1;}
+.dstat .dsn{font-family:'Playfair Display',serif;font-size:26px;font-weight:900;color:var(--gold);}
+.dstat .dsl{font-family:'Montserrat',sans-serif;font-size:8px;letter-spacing:1.5px;color:rgba(255,255,255,.55);text-transform:uppercase;margin-top:4px;line-height:1.4;}
+.ddiv{width:1px;background:rgba(200,168,75,.2);align-self:stretch;}
+
+/* ════════════════════════════════
+   P7 — EL EFECTO INVERNADERO
+════════════════════════════════ */
+.p7{background:var(--w);}
+.p7 .hdr{background:linear-gradient(135deg,#7B3000,#C05000,#E07020);padding:42px 64px 34px;position:relative;overflow:hidden;}
+.p7 .hdr::after{content:'☀️';position:absolute;right:46px;top:18px;font-size:76px;opacity:.18;}
+.p7 .hdr .slabel{color:rgba(255,220,150,.9);position:relative;z-index:1;}
+.p7 .hdr .stitle{color:var(--w);font-size:38px;position:relative;z-index:1;}
+.p7 .hdr .srule{background:rgba(255,210,120,.7);margin-bottom:0;position:relative;z-index:1;}
+.p7 .body{padding:30px 64px;}
+.p7 .body p.bt{font-family:'Lora',serif;font-size:12.5px;color:var(--tm);line-height:1.8;text-align:justify;margin-bottom:14px;}
+.ghex{display:flex;gap:0;margin:4px 0 18px;border-radius:10px;overflow:hidden;}
+.ghstep{flex:1;padding:16px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;position:relative;}
+.ghstep:not(:last-child)::after{content:'›';position:absolute;right:-6px;font-size:22px;font-weight:900;color:rgba(255,255,255,.5);top:50%;transform:translateY(-50%);z-index:2;}
+.ghstep:nth-child(1){background:#4E342E;}
+.ghstep:nth-child(2){background:#6D4C41;}
+.ghstep:nth-child(3){background:#8D6E63;}
+.ghstep:nth-child(4){background:#A1887F;}
+.ghstep:nth-child(5){background:#BCAAA4;}
+.ghico{font-size:26px;}
+.ghlbl{font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;line-height:1.4;}
+.ghstep:nth-child(1) .ghlbl,.ghstep:nth-child(2) .ghlbl,.ghstep:nth-child(3) .ghlbl{color:var(--w);}
+.ghstep:nth-child(4) .ghlbl,.ghstep:nth-child(5) .ghlbl{color:#3E2723;}
+.gas-g{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:4px;}
+.gasitem{display:flex;align-items:center;gap:11px;background:var(--cream);border-radius:8px;padding:11px 14px;}
+.gaspct{font-family:'Playfair Display',serif;font-size:21px;font-weight:900;color:var(--gold);min-width:46px;}
+.gasnm{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--gd);}
+.gassrc{font-family:'Lora',serif;font-size:10px;color:var(--tl);font-style:italic;}
+
+/* ════════════════════════════════
+   P8 — AGUJERO CAPA DE OZONO
+════════════════════════════════ */
+.p8{background:var(--cream);}
+.p8 .split{display:grid;grid-template-columns:1fr 1fr;height:100%;}
+.p8 .left{background:#0D1B4A;padding:50px 34px 50px 64px;display:flex;flex-direction:column;}
+.p8 .right{padding:50px 64px 50px 34px;display:flex;flex-direction:column;background:var(--cream);}
+.splbl{font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;margin-bottom:7px;}
+.sptit{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;line-height:1.1;margin-bottom:5px;}
+.sprule{width:38px;height:3px;margin:13px 0 18px;}
+.p8 .left .splbl{color:#90CAF9;}
+.p8 .left .sptit{color:var(--w);}
+.p8 .left .sprule{background:#64B5F6;}
+.p8 .right .splbl{color:var(--gold);}
+.p8 .right .sptit{color:var(--gd);}
+.p8 .right .sprule{background:var(--gm);}
+.ozfact{display:flex;gap:11px;margin-bottom:14px;}
+.ozdot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+.p8 .left .ozdot{background:#64B5F6;}
+.p8 .right .ozdot{background:var(--gm);}
+.ozftxt{font-family:'Lora',serif;font-size:11.5px;line-height:1.7;}
+.p8 .left .ozftxt{color:rgba(255,255,255,.82);}
+.p8 .right .ozftxt{color:var(--tm);}
+.cfcbox{background:rgba(100,181,246,.1);border-radius:8px;border:1px solid rgba(100,181,246,.25);padding:13px 15px;margin-top:7px;}
+.cfcbox .cfct{font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;color:#90CAF9;text-transform:uppercase;margin-bottom:7px;}
+.cfcbox p{font-family:'Lora',serif;font-size:11px;color:rgba(255,255,255,.75);line-height:1.65;}
+.mbadge{margin-top:auto;background:rgba(200,168,75,.13);border-radius:8px;padding:13px 15px;border:1px solid rgba(200,168,75,.3);}
+.mbadge .mbt{font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:6px;}
+.mbadge p{font-family:'Lora',serif;font-size:11px;color:var(--tm);line-height:1.65;}
+.sptag{font-family:'Montserrat',sans-serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;margin-top:auto;}
+.p8 .left .sptag{color:rgba(144,202,249,.35);}
+.p8 .right .sptag{color:var(--tl);text-align:right;}
+
+/* ════════════════════════════════
+   P9 — CRISIS DE RESIDUOS
+════════════════════════════════ */
+.p9{background:var(--w);}
+.p9 .inner{padding:50px 64px;}
+.p9 .bt{font-family:'Lora',serif;font-size:13px;color:var(--tm);line-height:1.82;text-align:justify;margin-bottom:18px;}
+.wg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;margin-bottom:18px;}
+.wcard{border-radius:10px;overflow:hidden;}
+.wctop{padding:13px 13px 10px;display:flex;align-items:center;gap:9px;}
+.wcico{font-size:20px;}
+.wcnm{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;color:var(--w);text-transform:uppercase;letter-spacing:.4px;}
+.wcbody{padding:10px 13px 13px;background:var(--cream);font-family:'Lora',serif;font-size:10.5px;color:var(--tm);line-height:1.65;}
+.wcard:nth-child(1) .wctop{background:#5D4037;}
+.wcard:nth-child(2) .wctop{background:#1565C0;}
+.wcard:nth-child(3) .wctop{background:#2E7D32;}
+.walert{background:#FFF3E0;border-left:4px solid #E65100;border-radius:0 10px 10px 0;padding:16px 20px;margin-bottom:16px;}
+.walert .at{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;color:#E65100;text-transform:uppercase;letter-spacing:1px;margin-bottom:7px;}
+.walert p{font-family:'Lora',serif;font-size:12px;color:#5D4037;line-height:1.75;}
+.wstats{display:flex;gap:14px;}
+.wst{flex:1;background:var(--cream);border-radius:8px;padding:13px 15px;text-align:center;}
+.wst .wsn{font-family:'Playfair Display',serif;font-size:23px;font-weight:900;color:var(--gd);}
+.wst .wsl{font-family:'Montserrat',sans-serif;font-size:8px;letter-spacing:1px;color:var(--tl);text-transform:uppercase;margin-top:4px;line-height:1.4;}
+
+/* ════════════════════════════════
+   P10 — CONTAMINACIÓN DE LAS AGUAS
+════════════════════════════════ */
+.p10{background:var(--cream);}
+.p10 .hero{height:195px;background:linear-gradient(160deg,#01579B,#0277BD,#039BE5);position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:0 64px 30px;}
+.p10 .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 80% at 90% 10%,rgba(255,255,255,.1),transparent);}
+.p10 .hero .slabel{color:rgba(178,235,242,.9);position:relative;z-index:1;}
+.p10 .hero .stitle{color:var(--w);font-size:38px;position:relative;z-index:1;}
+.p10 .hero .srule{background:rgba(178,235,242,.7);margin-bottom:0;position:relative;z-index:1;}
+.p10 .body{padding:26px 64px 22px;}
+.p10 .body .bt{font-family:'Lora',serif;font-size:12.5px;color:var(--tm);line-height:1.8;text-align:justify;margin-bottom:14px;}
+.wsrc-g{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:13px;}
+.wsrc{display:flex;gap:11px;background:var(--w);border-radius:8px;padding:12px 14px;border-left:3px solid #0277BD;}
+.wsrc .wsico{font-size:19px;flex-shrink:0;}
+.wsrc .wstit{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;color:#01579B;margin-bottom:3px;}
+.wsrc .wsdesc{font-family:'Lora',serif;font-size:10.5px;color:var(--tm);line-height:1.6;}
+.acons{background:#E3F2FD;border-radius:10px;padding:14px 18px;}
+.acons .act{font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:3px;color:#01579B;text-transform:uppercase;margin-bottom:9px;}
+.conitems{display:flex;gap:7px;flex-wrap:wrap;}
+.conitem{background:#01579B;color:var(--w);border-radius:20px;padding:5px 13px;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:600;}
+
+/* ════════════════════════════════
+   P11 — INTERCONEXIÓN Y PERSPECTIVA
+════════════════════════════════ */
+.p11{background:var(--w);}
+.p11 .inner{padding:50px 64px;}
+.p11 .bt{font-family:'Lora',serif;font-size:13px;color:var(--tm);line-height:1.82;text-align:justify;margin-bottom:20px;}
+.ichain{display:flex;flex-direction:column;gap:0;margin-bottom:20px;border-radius:12px;overflow:hidden;}
+.clink{display:flex;align-items:center;gap:15px;padding:13px 20px;}
+.clink:nth-child(1){background:#173D2B;}
+.clink:nth-child(2){background:#2A6049;}
+.clink:nth-child(3){background:#4A9070;}
+.clink:nth-child(4){background:#74B99A;}
+.clink:nth-child(5){background:#A8D5C0;}
+.clico{font-size:21px;flex-shrink:0;}
+.cltxt{font-family:'Lora',serif;font-size:12px;line-height:1.6;}
+.clink:nth-child(1) .cltxt,.clink:nth-child(2) .cltxt,.clink:nth-child(3) .cltxt{color:rgba(255,255,255,.88);}
+.clink:nth-child(4) .cltxt,.clink:nth-child(5) .cltxt{color:var(--gd);}
+.clnum{font-family:'Playfair Display',serif;font-size:30px;font-weight:900;opacity:.25;min-width:30px;text-align:center;color:var(--w);}
+.clink:nth-child(4) .clnum,.clink:nth-child(5) .clnum{color:var(--gd);}
+.gquote{background:var(--cream);border-radius:10px;padding:18px 22px;border-top:3px solid var(--gold);}
+.gquote p{font-family:'Playfair Display',serif;font-style:italic;font-size:14.5px;color:var(--gd);line-height:1.6;}
+.gquote cite{display:block;margin-top:9px;font-family:'Montserrat',sans-serif;font-size:9px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;font-style:normal;}
+
+/* ════════════════════════════════
+   P12 — SOLUCIONES ECOLÓGICAS
+════════════════════════════════ */
+.p12{background:var(--cream);}
+.p12 .inner{padding:50px 64px;}
+.solg{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:8px;}
+.solcard{background:var(--w);border-radius:12px;overflow:hidden;border:1px solid rgba(42,96,73,.1);}
+.solhdr{background:linear-gradient(135deg,var(--gd),var(--gm));padding:15px 18px;display:flex;align-items:center;gap:11px;}
+.solico{width:40px;height:40px;border-radius:9px;background:rgba(200,168,75,.25);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;}
+.solnm{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--w);text-transform:uppercase;letter-spacing:.4px;}
+.solcat{font-family:'Lora',serif;font-size:10px;color:var(--goldl);font-style:italic;margin-top:2px;}
+.solbody{padding:14px 18px;font-family:'Lora',serif;font-size:11px;color:var(--tm);line-height:1.65;}
+.soltag{display:inline-block;margin-top:8px;font-family:'Montserrat',sans-serif;font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 9px;border-radius:20px;background:rgba(42,96,73,.1);color:var(--gm);}
+
+/* ════════════════════════════════
+   P13 — CONCLUSIONES
+════════════════════════════════ */
+.p13{background:var(--gd);}
+.p13 .tbar{height:5px;background:linear-gradient(90deg,var(--gold),var(--goldl),var(--gold));}
+.p13 .inner{padding:56px 64px;}
+.p13 .slabel{color:var(--goldl);}
+.p13 .stitle{color:var(--w);font-size:44px;}
+.p13 .srule{background:var(--gold);}
+.conitms{margin-top:6px;}
+.coni{display:flex;gap:18px;margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid rgba(200,168,75,.15);}
+.coni:last-child{border-bottom:none;}
+.conum{font-family:'Playfair Display',serif;font-size:50px;font-weight:900;color:rgba(200,168,75,.22);line-height:1;flex-shrink:0;width:46px;}
+.coctnt{}
+.cotit{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:7px;}
+.cotxt{font-family:'Lora',serif;font-size:12.5px;color:rgba(255,255,255,.82);line-height:1.8;}
+.clos{margin-top:26px;padding:22px;border:1px solid rgba(200,168,75,.3);border-radius:10px;background:rgba(0,0,0,.2);text-align:center;}
+.clos p{font-family:'Playfair Display',serif;font-style:italic;font-size:14.5px;color:rgba(255,255,255,.8);line-height:1.6;}
+
+/* ════════════════════════════════
+   P14 — CRÉDITOS
+════════════════════════════════ */
+.p14{background:var(--w);}
+.p14 .band{height:6px;background:linear-gradient(90deg,var(--gd),var(--gold),var(--gd));}
+.p14 .inner{padding:44px 64px;}
+.csec{margin-bottom:28px;}
+.chd{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:4px;color:var(--gold);text-transform:uppercase;border-bottom:1px solid var(--creamd);padding-bottom:8px;margin-bottom:14px;}
+.citem{display:flex;justify-content:space-between;font-family:'Lora',serif;font-size:12px;color:var(--tm);padding:6px 0;border-bottom:1px dotted rgba(42,96,73,.1);}
+.citem:last-child{border-bottom:none;}
+.ckey{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;color:var(--gd);text-transform:uppercase;letter-spacing:.4px;}
+.ritem{font-family:'Lora',serif;font-size:11px;color:var(--tm);line-height:1.6;padding:6px 0;border-bottom:1px dotted rgba(42,96,73,.1);padding-left:18px;text-indent:-18px;}
+.ritem:last-child{border-bottom:none;}
+.ubas{background:var(--gd);border-radius:10px;padding:18px 22px;text-align:center;margin-top:18px;}
+.ubas .unm{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;color:var(--gold);text-transform:uppercase;}
+.ubas .udt{font-family:'Lora',serif;font-style:italic;font-size:11.5px;color:rgba(255,255,255,.75);margin-top:5px;line-height:1.5;}
+
+/* ════════════════════════════════
+   P15 — CONTRAPORTADA
+════════════════════════════════ */
+.p15{background:var(--gd);}
+.p15 .ts{height:5px;background:linear-gradient(90deg,var(--gold),var(--goldl),var(--gold));}
+.p15 .main{height:calc(100% - 5px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px;text-align:center;position:relative;overflow:hidden;}
+.p15 .bg{position:absolute;inset:0;background:radial-gradient(ellipse 100% 70% at 50% -10%,rgba(74,144,112,.3),transparent),radial-gradient(ellipse 80% 60% at 50% 110%,rgba(200,168,75,.1),transparent);}
+.p15ring{position:absolute;border-radius:50%;border:1px solid rgba(200,168,75,.1);}
+.p15logo{position:relative;z-index:1;margin-bottom:34px;}
+.p15logo .lsub{font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:7px;color:rgba(200,168,75,.55);text-transform:uppercase;margin-bottom:14px;}
+.p15logo .lt{font-family:'Playfair Display',serif;font-size:62px;font-weight:900;line-height:.9;color:var(--w);letter-spacing:-1px;}
+.p15logo .lt span{color:var(--gold);}
+.p15logo .lsub2{font-family:'Montserrat',sans-serif;font-size:9px;letter-spacing:7px;font-weight:600;color:rgba(200,168,75,.65);text-transform:uppercase;margin-top:12px;}
+.p15div{width:76px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:30px auto;position:relative;z-index:1;}
+.p15msg{position:relative;z-index:1;max-width:460px;}
+.p15msg p{font-family:'Lora',serif;font-style:italic;font-size:15.5px;color:rgba(255,255,255,.8);line-height:1.7;margin-bottom:8px;}
+.p15msg .auth{font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;font-style:normal;}
+.p15ftr{position:absolute;bottom:38px;left:0;right:0;text-align:center;z-index:1;font-family:'Montserrat',sans-serif;font-size:9px;letter-spacing:3px;color:rgba(255,255,255,.28);text-transform:uppercase;}
+.p15inf{margin-top:40px;position:relative;z-index:1;display:flex;gap:30px;justify-content:center;}
+.p15col{text-align:center;}
+.p15col .cl{font-family:'Montserrat',sans-serif;font-size:8px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:5px;}
+.p15col .cn{font-family:'Lora',serif;font-size:13px;color:rgba(255,255,255,.7);}
+.p15col .cs{font-family:'Montserrat',sans-serif;font-size:9px;color:rgba(255,255,255,.38);}
+.p15sep{width:1px;background:rgba(200,168,75,.18);}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAVIGATION BAR
+═══════════════════════════════════════════ -->
+<div id="nav">
+  <button class="nbtn" id="btnPrev" onclick="go(-1)" disabled>&#8592;</button>
+  <div id="pthumbs"></div>
+  <div id="pctr">Página 1 / 15</div>
+  <button class="nbtn" id="btnNext" onclick="go(1)">&#8594;</button>
+</div>
+
+<div id="mag">
+
+<!-- ═══════════════════════════════════════════
+     PÁGINA 1 — PORTADA
+═══════════════════════════════════════════ -->
+<div class="page p1 on fi" data-title="Portada">
+  <div class="tex"></div>
+  <div class="topbar"></div>
+  <div class="circ" style="width:500px;height:500px;top:-200px;right:-200px;opacity:.08;"></div>
+  <div class="circ" style="width:300px;height:300px;bottom:-100px;left:-100px;opacity:.06;"></div>
+  <div class="circ" style="width:180px;height:180px;bottom:120px;right:60px;opacity:.12;"></div>
+  <div class="hdr">Revista Digital Académica &nbsp;·&nbsp; Edición No. 1 &nbsp;·&nbsp; Mayo 2026</div>
+  <div class="center">
+    <div class="vol">Vol. I &nbsp;·&nbsp; Unidad I &nbsp;·&nbsp; UBA 2026</div>
+    <div class="title">PERSPECTIVA<br><span>DE LA ECOLOGÍA</span></div>
+    <div class="div"></div>
+    <div class="sub">Problemática Ambiental Global<br>y la Crisis Ecológica del Siglo XXI</div>
+    <div class="tag">Ecología &amp; Desarrollo Productivo &nbsp;·&nbsp; Sección 3</div>
+  </div>
+  <div class="foot">
+    <div class="p1-author-left">
+      <div class="nm">Santiago Espinoza</div>
+      <div class="dt">C.I.: V-31.842.578 &nbsp;·&nbsp; Ingeniería de Sistemas &nbsp;·&nbsp; 6to Trimestre</div>
+    </div>
+    <div>
+      <div class="uni">Universidad Bicentenaria de Aragua</div>
+      <div class="uni">Prof. Richard Rangel &nbsp;·&nbsp; Ecología y Desarrollo Productivo</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PÁGINA 2 — ÍNDICE
+═══════════════════════════════════════════ -->
+<div class="page p2" data-title="Índice">
+  <div class="sb"></div><div class="ta"></div>
+  <div class="inner">
+    <div class="slabel">Contenido de la Edición</div>
+    <div class="stitle">Índice</div>
+    <div class="srule"></div>
+
+    <div class="titem"><div class="tnum">03</div><div class="tinfo"><div class="ttitle">Directorio</div><div class="tsub">Información institucional y del autor</div></div><div class="tdots"></div><div class="tpage">3</div></div>
+    <div class="titem"><div class="tnum">04</div><div class="tinfo"><div class="ttitle">Línea Editorial</div><div class="tsub">Propósito y visión de la revista</div></div><div class="tdots"></div><div class="tpage">4</div></div>
+    <div class="titem"><div class="tnum">05</div><div class="tinfo"><div class="ttitle">Fundamentos Teóricos · Introducción</div><div class="tsub">Historia de la ecología, conceptos clave (ecosistema, flujo de energía, ciclos biogeoquímicos) y crisis ambiental global</div></div><div class="tdots"></div><div class="tpage">5</div></div>
+    <div class="titem"><div class="tnum">06</div><div class="tinfo"><div class="ttitle">Desarrollo I — Cambio Climático Global</div><div class="tsub">Causas, datos y consecuencias del calentamiento global</div></div><div class="tdots"></div><div class="tpage">6</div></div>
+    <div class="titem"><div class="tnum">07</div><div class="tinfo"><div class="ttitle">Desarrollo II — El Efecto Invernadero</div><div class="tsub">Mecanismo, gases y su impacto en el clima</div></div><div class="tdots"></div><div class="tpage">7</div></div>
+    <div class="titem"><div class="tnum">08</div><div class="tinfo"><div class="ttitle">Desarrollo III — El Agujero en la Capa de Ozono</div><div class="tsub">Origen, consecuencias y el Protocolo de Montreal</div></div><div class="tdots"></div><div class="tpage">8</div></div>
+    <div class="titem"><div class="tnum">09</div><div class="tinfo"><div class="ttitle">Desarrollo IV — Crisis de Residuos Urbanos y Agrícolas</div><div class="tsub">Tipos de residuos, problemática y gestión</div></div><div class="tdots"></div><div class="tpage">9</div></div>
+    <div class="titem"><div class="tnum">10</div><div class="tinfo"><div class="ttitle">Desarrollo V — Contaminación de las Aguas</div><div class="tsub">Fuentes, tipos y consecuencias ecológicas</div></div><div class="tdots"></div><div class="tpage">10</div></div>
+    <div class="titem"><div class="tnum">11</div><div class="tinfo"><div class="ttitle">Desarrollo VI — Interconexión de la Crisis Ambiental</div><div class="tsub">Cómo los problemas ecológicos se retroalimentan</div></div><div class="tdots"></div><div class="tpage">11</div></div>
+    <div class="titem"><div class="tnum">12</div><div class="tinfo"><div class="ttitle">Desarrollo VII — Soluciones desde la Ecología</div><div class="tsub">Perspectivas y estrategias de acción global</div></div><div class="tdots"></div><div class="tpage">12</div></div>
+    <div class="titem"><div class="tnum">13</div><div class="tinfo"><div class="ttitle">Conclusiones</div><div class="tsub">Reflexiones finales del autor</div></div><div class="tdots"></div><div class="tpage">13</div></div>
+    <div class="titem"><div class="tnum">14</div><div class="tinfo"><div class="ttitle">Créditos y Referencias</div><div class="tsub">Fuentes bibliográficas y reconocimientos</div></div><div class="tdots"></div><div class="tpage">14</div></div>
+    <div class="titem"><div class="tnum">15</div><div class="tinfo"><div class="ttitle">Contraportada</div><div class="tsub">Cierre editorial</div></div><div class="tdots"></div><div class="tpage">15</div></div>
+  </div>
+  <div class="pnbadge">PERSPECTIVA DE LA ECOLOGÍA · PÁGINA 02</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PÁGINA 3 — DIRECTORIO
+═══════════════════════════════════════════ -->
+<div class="page p3" data-title="Directorio">
+  <div class="hband">
+    <div class="slabel">Personal de la Publicación</div>
+    <div class="stitle">Directorio</div>
+    <div class="srule"></div>
+  </div>
+  <div class="body">
+    <div class="dcard">
+      <div class="drole">Autor / Editor Responsable</div>
+      <div class="dname">Santiago Espinoza</div>
+      <div class="dgrid">
+        <div class="dfield"><strong>Cédula de Identidad</strong>V-31.842.578</div>
+        <div class="dfield"><strong>Carrera</strong>Ingeniería de Sistemas</div>
+        <div class="dfield"><strong>Trimestre / Período</strong>6to Trimestre · 2026-II</div>
+        <div class="dfield"><strong>Sección</strong>Sección 3</div>
+      </div>
+    </div>
+    <div class="drow">
+      <div class="dinst">
+        <div class="drole">Docente de la Cátedra</div>
+        <div class="dname">Prof. Richard Rangel</div>
+        <div class="dfield"><strong>Asignatura</strong>Ecología y Desarrollo Productivo</div>
+      </div>
+      <div class="dinst">
+        <div class="drole">Institución Académica</div>
+        <div class="dname">Universidad Bicentenaria de Aragua</div>
+        <div class="dfield"><strong>Facultad</strong>Ingeniería</div>
+        <div class="dfield"><strong>Escuela</strong>Ingeniería de Sistemas</div>
+      </div>
+    </div>
+    <div style="margin-top:26px;padding:18px 22px;background:var(--creamd);border-radius:8px;border-top:3px solid var(--gold);">
+      <div class="drole" style="color:var(--gold);">Propósito de la Publicación</div>
+      <p style="font-family:'Lora',serif;font-size:12.5px;color:var(--tm);line-height:1.7;font-style:italic;">
+        "Esta revista fue elaborada como actividad de la Unidad I de Ecología y Desarrollo Productivo. El objetivo es interpretar la perspectiva teórica de la ecología como disciplina científica —sus fundamentos históricos, historia y conceptos clave: ecosistema, flujo de energía y ciclos biogeoquímicos— y vincularla con los cinco grandes problemas ambientales que afectan al planeta: el cambio climático, el efecto invernadero, el agujero en la capa de ozono, la crisis de residuos y la contaminación del agua."
+      </p>
+    </div>
+  </div>
+  <div class="pnbadge">PERSPECTIVA DE LA ECOLOGÍA · PÁGINA 03</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PÁGINA 4 — EDITORIAL
+═══════════════════════════════════════════ -->
+<div class="page p4" data-title="Editorial">
+  <div class="bgw">ECO</div>
+  <div class="inner">
+    <div class="slabel">Línea Editorial</div>
+    <div class="stitle">Editorial</div>
+    <div class="srule"></div>
+    <div class="ebody">
+      <p>La verdad es que cuando el profesor Rangel asignó esta actividad, al principio lo vi como una tarea más. Pero mientras fui investigando los temas de la Unidad I, me fui dando cuenta de que la situación ambiental es bastante más grave de lo que uno cree viviendo el día a día. El cambio climático, el efecto invernadero, el agujero en la capa de ozono, la basura que generamos y el agua contaminada no son problemas separados: todos tienen que ver entre sí y todos tienen como causa principal lo mismo: las actividades humanas.</p>
+      <p>Esta revista la hice con el objetivo de explicar esos cinco temas de forma clara, con datos reales y de manera que cualquier persona pueda entenderlos, no solo los que estudian ingeniería.</p>
+    </div>
+    <div class="esig">
+      <div class="sn">Santiago Espinoza</div>
+      <div class="sr">Editor · Ingeniería de Sistemas, 6to Trimestre · UBA</div>
+    </div>
+  </div>
+  <div class="pnbadge" style="position:absolute;bottom:26px;left:64px;">PERSPECTIVA DE LA ECOLOGÍA · PÁGINA 04</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PÁGINA 5 — FUNDAMENTOS TEÓRICOS + INTRODUCCIÓN
+═══════════════════════════════════════════ -->
+<div class="page p5" data-title="Fundamentos Teóricos e Introducción">
+  <div class="top">
+    <div style="position:absolute;inset:0;background:radial-gradient(circle 200px at 80% -20%,rgba(200,168,75,.15),transparent),radial-gradient(circle 300px at -10% 120%,rgba(255,255,255,.05),transparent);"></div>
+    <div>
+      <div class="slabel">Perspectiva Teórica · Sección Inicial</div>
+      <div class="stitle">La Ecología:<br>Fundamentos e Introducción</div>
+      <div class="srule"></div>
+    </div>
+  </div>
+  <div class="body">
+    <p>La ecología, término acuñado por el biólogo alemán Ernst Haeckel en 1866, es la ciencia que estudia las relaciones entre los organismos vivos y su entorno. Haeckel la definió como el estudio de las relaciones de los organismos con el mundo que los rodea. Desde esa primera definición hasta hoy, la ecología evolucionó hasta convertirse en la base científica indispensable para comprender y gestionar de forma eficiente los recursos naturales del planeta.</p>
+
+    <div style="font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:8px;">Historia y Evolución de la Disciplina</div>
+    <div class="ecotime">
+      <div class="etmitem">
+        <div class="etmyr">1866</div>
+        <div class="etmtxt"><strong>Ernst Haeckel</strong> acuña el término <em>Ökologie</em> y establece las primeras bases conceptuales de la disciplina científica.</div>
+      </div>
+      <div class="etmitem">
+        <div class="etmyr">1935</div>
+        <div class="etmtxt"><strong>Arthur Tansley</strong> introduce el concepto de <em>ecosistema</em>, unidad fundamental de análisis de la ecología moderna.</div>
+      </div>
+      <div class="etmitem">
+        <div class="etmyr">1953</div>
+        <div class="etmtxt"><strong>Eugene Odum</strong> sistematiza la disciplina en <em>Fundamentals of Ecology</em>, integrando el flujo de energía y los ciclos de materia.</div>
+      </div>
+      <div class="etmitem">
+        <div class="etmyr">Hoy</div>
+        <div class="etmtxt">La ecología es ciencia estratégica para la <strong>gestión sostenible</strong> de recursos naturales y el desarrollo productivo global.</div>
+      </div>
+    </div>
+
+    <div style="font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:8px;">Conceptos Clave de la Perspectiva Teórica</div>
+    <div class="ecoconcepts">
+      <div class="ecocon">
+        <div class="ecoico">🌐</div>
+        <div class="econm">Ecosistema</div>
+        <div class="ecodesc">Sistema integrado por una comunidad biótica (organismos vivos) y su entorno abiótico (suelo, agua, aire, luz) que interactúan intercambiando energía y materia. Tansley, 1935.</div>
+      </div>
+      <div class="ecocon">
+        <div class="ecoico">⚡</div>
+        <div class="econm">Flujo de Energía</div>
+        <div class="ecodesc">Transferencia unidireccional de energía solar a través de cadenas tróficas: productores → consumidores → descomponedores. Solo el 10% de la energía pasa a cada nivel trófico.</div>
+      </div>
+      <div class="ecocon">
+        <div class="ecoico">♻️</div>
+        <div class="econm">Ciclos Biogeoquímicos</div>
+        <div class="ecodesc">Movimiento cíclico de elementos (carbono, nitrógeno, agua, fósforo) entre seres vivos y el ambiente. Su alteración por la actividad humana origina los problemas ecológicos actuales.</div>
+      </div>
+    </div>
+
+    <div class="ihl">
+      <p>Esta base teórica es el punto de partida para analizar los cinco grandes problemas ambientales globales, todos consecuencia directa de la ruptura de los ciclos y flujos naturales del ecosistema por la acción humana.</p>
+    </div>
+    <div class="topic-grid" style="margin-top:8px;">
+      <div class="topic-item"><span class="tico">🌡️</span><span class="ttxt">Cambio Climático Global</span></div>
+      <div class="topic-item"><span class="tico">🏭</span><span class="ttxt">El Efecto Invernadero</span></div>
+      <div class="topic-item"><span class="tico">🌐</span><span class="ttxt">Agujero en la Capa de Ozono</span></div>
+      <div class="topic-item"><span class="tico">🗑️</span><span class="ttxt">Crisis de Residuos Urbanos y Agrícolas</span></div>
+      <div class="topic-item" style="grid-column:1/-1;max-width:50%;"><span class="tico">💧</span><span class="ttxt">Contaminación de las Aguas</span></div>
+    </div>
+  </div>
+  <div class="pnbadge" style="position:absolute;bottom:26px;left:64px;">PERSPECTIVA DE LA ECOLOGÍA · PÁGINA 05</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PÁGINA 6 — CAMBIO CLIMÁTICO GLOBAL
+═══════════════════════════════════════════ -->
+<div class="page p6" data-title="Cambio Climático Global">
+  <div class="inner">
+    <div class="devh">
+      <div class="devn">01</div>
+      <div class="devht">
+        <div class="slabel">Desarrollo · Sección I</div>
+        <div class="stitle">Cambio Climático<br>Global</div>
+        <div class="srule"></div>
+      </div>
+    </div>
+    <p class="body-txt">El cambio climático global es básicamente cuando el clima del planeta cambia de forma notoria a lo largo del tiempo, y hoy en día ese cambio se está dando mucho más rápido de lo normal. Desde que comenzó la industrialización, la temperatura promedio del planeta subió cerca de 1,2 °C, que puede parecer poco, pero sus efectos son enormes. La causa principal es la acumulación de gases en la atmósfera por actividades que hacemos todos los días.</p>
+    <div class="causes-g">
+      <div class="ccard"><div class="cico">🏭</div><div class="ctit">Combustibles Fósiles</div><div class="cdesc">La quema de carbón, petróleo y gasolina libera CO₂ a la atmósfera. Es la causa número uno del calentamiento global y representa el 75% de todas las emisiones de gases que hay en el planeta.</div></div>
+      <div class="ccard"><div class="cico">🌳</div><div class="ctit">Deforestación</div><div class="cdesc">Cuando se talan los bosques, se pierde la capacidad natural de absorber CO₂. Además, al quemar o descomponer esa madera se libera el carbono que tenía almacenado durante años.</div></div>
+      <div class="ccard"><div class="cico">🐄</div><div class="ctit">Ganadería y Agricultura</div><div class="cdesc">El ganado produce metano (CH₄) al digerir su comida, y ese gas es mucho más dañino que el CO₂. Los fertilizantes también emiten gases que afectan la atmósfera.</div></div>
+    </div>
+    <p class="body-txt" style="margin-bottom:14px;">Las consecuencias ya se están viendo: glaciares que se derriten, el nivel del mar que sube poco a poco, huracanes más fuertes, sequías más largas e inundaciones más frecuentes. Además, muchas especies de animales y plantas están desapareciendo porque su hábitat natural cambia más rápido de lo que pueden adaptarse.</p>
+    <div class="dban">
+      <div class="dstat"><div class="dsn">+1.2°C</div><div class="dsl">Aumento temp.<br>global desde 1850</div></div>
+      <div class="ddiv"></div>
+      <div class="dstat"><div class="dsn">37 Gt</div><div class="dsl">CO₂ emitido<br>por año (2023)</div></div>
+      <div class="ddiv"></div>
+      <div class="dstat"><div class="dsn">3.3 mm</div><div class="dsl">Aumento nivel<br>del mar por año</div></div>
+      <div class="ddiv"></div>
+      <div class="dstat"><div class="dsn">1 M</div><div class="dsl">Especies en riesgo<br>de extinción</div></div>
+    </div>
+  </div>
+  <div class="pnbadge" style="position:absolute;bottom:26px;left:64px;">PERSPECTIVA DE LA ECOLOGÍA · PÁGINA 06</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PÁGINA 7 — EL EFECTO INVERNADERO
+═══════════════════════════════════════════ -->
+<div class="page p7" data-title="El Efecto Invernadero">
+  <div class="hdr">
+    <div class="slabel">Desarrollo · Sección II</div>
+    <div class="stitle">El Efecto<br>Invernadero</div>
+    <div class="srule"></div>
+  </div>
+  <div class="body">
+    <p class="bt">El efecto invernadero es algo que existe desde siempre y que en realidad es necesario para que haya vida en la Tierra. Sin él, la temperatura del planeta estaría alrededor de −18 °C y no podríamos vivir aquí. El problema es que la actividad humana ha intensificado tanto este efecto que ahora está causando un calentamiento global que sí representa un peligro.</p>
+    <div class="ghex">
+      <div class="ghstep"><div class="ghico">☀️</div><div class="ghlbl">Radiación Solar llega</div></div>
+      <div class="ghstep"><div class="ghico">🌍</div><div class="ghlbl">Tierra absorbe calor</div></div>
+      <div class="ghstep"><div class="ghico">🌡️</div><div class="ghlbl">Tierra irradia calor</div></div>
+      <div class="ghstep"><div class="ghico">☁️</div><div class="ghlbl">Gases atrapan calor</div></div>
+      <div class="ghstep"><div class="ghico">🔥</div><div class="ghlbl">Temperatura sube</div></div>
+    </div>
+    <p class="bt">Lo que pasa es lo siguiente: el sol manda energía hacia la Tierra, la superficie la absorbe y luego la irradia hacia afuera. Ahí es donde entran los gases de efecto invernadero (GEI): en vez de dejar que ese calor escape al espacio, lo atrapan y lo devuelven a la superficie. Mientras más gases haya, más calor queda atrapado. Desde 1750 el CO₂ pasó de 280 ppm a más de 420 ppm en 2024, que es el nivel más alto en 3 millones de años según los registros científicos.</p>
+    <div class="gas-g">
+      <div class="gasitem"><div class="gaspct">76%</div><div><div class="gasnm">Dióxido de carbono (CO₂)</div><div class="gassrc">Combustibles fósiles, deforestación, industria</div></div></div>
+      <div class="gasitem"><div class="gaspct">16%</div><div><div class="gasnm">Metano (CH₄)</div><div class="gassrc">Ganadería, rellenos sanitarios, arrozales</div></div></div>
+      <div class="gasitem"><div class="gaspct">6%</div><div><div class="gasnm">Óxido Nitroso (N₂O)</div><div class="gassrc">Fertilizantes agrícolas, combustión</div></div></div>
+      <div class="gasitem"><div class="gaspct">2%</div><div><div class="gasnm">Gases fluorados (HFC, PFC)</div><div class="gassrc">Refrigeración, procesos industriales</div></div></div>
+    </div>
+  </div>
+  <div class="pnbadge" style="position:absolute;bottom:26px;left:64px;">PERSPECTIVA DE LA ECOLOGÍA · PÁGINA 07</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PÁGINA 8 — AGUJERO EN LA CAPA DE OZONO
+═══════════════════════════════════════════ -->
+<div class="page p8" data-title="Capa de Ozono">
+  <div class="split">
+    <div class="left">
+      <div class="splbl">Desarrollo · Sección III</div>
+      <div class="sptit" style="color:#fff;">El Agujero en la<br>Capa de Ozono</div>
+      <div class="sprule"></div>
+      <div class="ozfact"><div class="ozdot"></div><div class="ozftxt">La capa de ozono (O₃) está en la estratosfera, entre 15 y 35 km de altura. Su función es absorber la radiación ultravioleta del Sol, especialmente los rayos UV-B y UV-C que son dañinos para los seres vivos. Sin ella, básicamente no podría existir vida como la conocemos.</div></div>
+      <div class="ozfact"><div class="ozdot"></div><div class="ozftxt">En 1985 unos científicos detectaron que sobre la Antártida la capa de ozono se estaba adelgazando de forma anormal, a eso se le llamó el "agujero de ozono". En su peor momento llegó a medir más de 29 millones de km², que es más grande que toda América del Norte.</div></div>
+      <div class="ozfact"><div class="ozdot"></div><div class="ozftxt">Cuando esa capa se adelgaza, llegan más rayos UV a la superficie. Eso aumenta los casos de cáncer de piel, cataratas en los ojos y problemas en el sistema inmune. También afecta el plancton marino y los cultivos agrícolas.</div></div>
+      <div class="cfcbox">
+        <div class="cfct">🧪 Los CFC: el principal responsable</div>
+        <p>Los clorofluorocarbonos (CFC) eran usados en sprays, neveras y aires acondicionados. El problema es que cuando suben a la estratosfera, la radiación UV los rompe y liberan cloro, que destruye el ozono. Un solo átomo de cloro puede destruir hasta 100.000 moléculas de O₃. Bastante fuerte, ¿no?</p>
+      </div>
+      <div class="sptag">PERSPECTIVA DE LA ECOLOGÍA · PÁGINA 08</div>
+    </div>
+    <div class="right">
+      <div class="splbl">Estado Actual y Acuerdos</div>
+      <div class="sptit">Recuperación y<br>Protocolo de Montreal</div>
+      <div class="sprule"></div>
+      <div class="ozfact"><div class="ozdot"></div><div class="ozftxt"><strong style="color:var(--gd);">Protocolo de Montreal (1987):</strong> Fue un acuerdo internacional donde 197 países se comprometieron a dejar de producir y usar los CFC y otras sustancias que dañan el ozono. Es considerado uno de los tratados ambientales más exitosos de la historia.</div></div>
+      <div class="ozfact"><div class="ozdot"></div><div class="ozftxt"><strong style="color:var(--gd);">Señales de recuperación:</strong> Gracias a ese acuerdo, la capa de ozono está lentamente recuperándose. Se estima que para el año 2066 podría volver a los niveles que tenía en 1980, aunque es un proceso muy lento.</div></div>
+      <div class="ozfact"><div class="ozdot"></div><div class="ozftxt"><strong style="color:var(--gd);">Nuevos problemas:</strong> Ahora el óxido nitroso (N₂O) de la agricultura se está convirtiendo en una nueva amenaza para el ozono, y lo complicado es que el Protocolo de Montreal no lo incluye en sus regulaciones originales.</div></div>
+      <div class="mbadge">
+        <div class="mbt">💡 Lo que esto nos enseña</div>
+        <p>El caso de la capa de ozono es interesante porque demuestra que cuando los países del mundo se ponen de acuerdo de verdad y actúan rápido, sí se pueden revertir daños ambientales. Es básicamente el mejor ejemplo de que la cooperación internacional funciona cuando hay voluntad.</p>
+      </div>
+      <div class="sptag">Fuente: UNEP / WMO, 2022</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PÁGINA 9 — CRISIS DE RESIDUOS
+═══════════════════════════════════════════ -->
+<div class="page p9" data-title="Crisis de Residuos">
+  <div class="inner">
+    <div class="devh">
+      <div class="devn">04</div>
+      <div class="devht">
+        <div class="slabel">Desarrollo · Sección IV</div>
+        <div class="stitle">Crisis de Residuos<br>Urbanos y Agrícolas</div>
+        <div class="srule"></div>
+      </div>
+    </div>
+    <p class="bt">Si hay algo que caracteriza a las ciudades modernas es la cantidad de basura que producen. El mundo genera más de 2.000 millones de toneladas de residuos sólidos al año, y se calcula que para 2050 esa cifra va a llegar a 3.400 millones. En Venezuela, como en muchos países de América Latina, el problema de la gestión de residuos es uno de los más visibles: basta con ver cualquier calle, río o terreno baldío para entenderlo.</p>
+    <div class="wg">
+      <div class="wcard"><div class="wctop"><span class="wcico">🏙️</span><div class="wcnm">Residuos Urbanos</div></div><div class="wcbody">Son los que se generan en casas, oficinas y comercios: plástico, vidrio, papel, metal y electrodomésticos viejos. Solo el 13,5% se recicla en el mundo; el resto va a vertederos o simplemente se bota sin control.</div></div>
+      <div class="wcard"><div class="wctop"><span class="wcico">🌾</span><div class="wcnm">Residuos Agrícolas</div></div><div class="wcbody">Los restos de cosechas, los envases de pesticidas y el estiércol animal mal gestionado contaminan los suelos y el agua subterránea. También producen metano al descomponerse, lo que agrava el efecto invernadero.</div></div>
+      <div class="wcard"><div class="wctop"><span class="wcico">☠️</span><div class="wcnm">Residuos Peligrosos</div></div><div class="wcbody">Pilas, medicamentos vencidos, químicos industriales y desechos hospitalarios. Necesitan un manejo especial porque si se mezclan con la basura normal, pueden contaminar el suelo, el agua y hasta la cadena alimentaria.</div></div>
+    </div>
+    <div class="walert">
+      <div class="at">⚠️ El problema del plástico</div>
+      <p>Algo que me llamó mucho la atención investigando este tema es que el plástico que botamos se fragmenta en partículas tan pequeñas llamadas microplásticos, que ya se encontraron en el agua de lluvia, en la sangre humana y en el fondo del océano. O sea, el 91% del plástico que se ha producido en la historia nunca fue reciclado, y algo de eso está dentro de nosotros sin que nos demos cuenta.</p>
+    </div>
+    <div class="wstats">
+      <div class="wst"><div class="wsn">2,100 M</div><div class="wsl">Toneladas de residuos<br>sólidos generadas/año</div></div>
+      <div class="wst"><div class="wsn">8 Mt</div><div class="wsl">Plástico que llega al<br>océano cada año</div></div>
+      <div class="wst"><div class="wsn">91%</div><div class="wsl">Del plástico producido<br>jamás se ha reciclado</div></div>
+      <div class="wst"><div class="wsn">40%</div><div class="wsl">De los residuos globales<br>se gestiona inadecuadamente</div></div>
+    </div>
+  </div>
+  <div class="pnbadge" style="position:absolute;bottom:26px;left:64px;">PERSPECTIVA DE LA ECOLOGÍA · PÁGINA 09</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PÁGINA 10 — CONTAMINACIÓN DE LAS AGUAS
+═══════════════════════════════════════════ -->
+<div class="page p10" data-title="Contaminación del Agua">
+  <div class="hero">
+    <div>
+      <div class="slabel">Desarrollo · Sección V</div>
+      <div class="stitle">Contaminación<br>de las Aguas</div>
+      <div class="srule"></div>
+    </div>
+  </div>
+  <div class="body">
+    <p class="bt">El agua es el recurso más crítico para la vida en el planeta, y sin embargo, es también uno de los más amenazados. La contaminación hídrica ocurre cuando sustancias nocivas —químicas, biológicas o físicas— se introducen en cuerpos de agua superficiales o subterráneos, degradando su calidad hasta hacerla peligrosa o inutilizable. Más de 2.000 millones de personas carecen de acceso a agua potable segura.</p>
+    <div class="wsrc-g">
+      <div class="wsrc"><span class="wsico">🏭</span><div><div class="wstit">Industrias y Fábricas</div><div class="wsdesc">Muchas fábricas tiran sus desechos directamente a los ríos: metales pesados como mercurio y plomo, que son muy tóxicos y se acumulan en los peces que después comemos.</div></div></div>
+      <div class="wsrc"><span class="wsico">🌾</span><div><div class="wstit">Agroquímicos del Campo</div><div class="wsdesc">Los fertilizantes y pesticidas que se usan en los cultivos se filtran al suelo y llegan a los ríos y lagos, donde provocan que crezcan demasiadas algas y se acabe el oxígeno del agua.</div></div></div>
+      <div class="wsrc"><span class="wsico">🏘️</span><div><div class="wstit">Aguas Residuales Urbanas</div><div class="wsdesc">En muchos países (incluido Venezuela) una gran parte de las aguas negras de las casas va directo a los ríos sin ningún tratamiento. Eso trae enfermedades y contamina el agua que bebemos.</div></div></div>
+      <div class="wsrc"><span class="wsico">⛏️</span><div><div class="wstit">Minería y Derrames de Petróleo</div><div class="wsdesc">La minería ilegal contamina ríos enteros con mercurio. Los derrames de petróleo, por su parte, pueden destruir ecosistemas acuáticos completos en cuestión de horas.</div></div></div>
+    </div>
+    <p class="bt" style="margin-bottom:12px;">Uno de los problemas más graves es la eutrofización: cuando entran demasiados nutrientes al agua, las algas crecen de forma descontrolada y agotan todo el oxígeno. Eso mata a los peces y a todo lo que vive ahí. Ya se han contado más de 400 "zonas muertas" en los océanos del mundo, y ese número sigue creciendo.</p>
+    <div class="acons">
+      <div class="act">Consecuencias Ecológicas y Sanitarias</div>
+      <div class="conitems">
+        <span class="conitem">Pérdida de biodiversidad acuática</span>
+        <span class="conitem">Bioacumulación de tóxicos</span>
+        <span class="conitem">Enfermedades hídricas</span>
+        <span class="conitem">Eutrofización y zonas muertas</span>
+        <span class="conitem">Extinción de especies endémicas</span>
+        <span class="conitem">Inseguridad alimentaria</span>
+      </div>
+    </div>
+  </div>
+  <div class="pnbadge" style="position:absolute;bottom:26px;left:64px;">PERSPECTIVA DE LA ECOLOGÍA · PÁGINA 10</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PÁGINA 11 — INTERCONEXIÓN DE LA CRISIS
+═══════════════════════════════════════════ -->
+<div class="page p11" data-title="Interconexión Ambiental">
+  <div class="inner">
+    <div class="devh">
+      <div class="devn">06</div>
+      <div class="devht">
+        <div class="slabel">Desarrollo · Sección VI</div>
+        <div class="stitle">Interconexión de<br>la Crisis Ambiental</div>
+        <div class="srule"></div>
+      </div>
+    </div>
+    <p class="bt">Algo que me pareció muy interesante al estudiar estos temas es que ninguno de los cinco problemas existe por separado. Todos están conectados, y cuando uno empeora, arrastra a los demás. No lo dicen así de directo en los materiales de la materia, pero mientras fui investigando me fui dando cuenta de esa relación.</p>
+    <div class="ichain">
+      <div class="clink"><div class="clnum">1</div><div class="clico">🌡️</div><div class="cltxt"><strong>El cambio climático desordena el ciclo del agua:</strong> hay lugares donde llueve mucho más de lo normal y otros donde casi no llueve. Eso afecta directamente la disponibilidad y calidad del agua.</div></div>
+      <div class="clink"><div class="clnum">2</div><div class="clico">🏭</div><div class="cltxt"><strong>El efecto invernadero calienta los océanos,</strong> lo que hace que el agua se evapore más rápido y que los mares se acidifiquen. Los peces y corales no pueden adaptarse tan rápido a esos cambios.</div></div>
+      <div class="clink"><div class="clnum">3</div><div class="clico">🌐</div><div class="cltxt"><strong>El adelgazamiento del ozono deja pasar más rayos UV,</strong> lo que daña el plancton marino. Ese plancton absorbe CO₂, así que si desaparece, el efecto invernadero empeora aún más.</div></div>
+      <div class="clink"><div class="clnum">4</div><div class="clico">🗑️</div><div class="cltxt"><strong>Los rellenos sanitarios producen metano,</strong> que es un gas de efecto invernadero mucho más potente que el CO₂. Encima, la lluvia arrastra plásticos y basura hasta los ríos y el mar.</div></div>
+      <div class="clink"><div class="clnum">5</div><div class="clico">💧</div><div class="cltxt"><strong>La contaminación del agua destruye los bosques de ribera</strong> y los humedales, que son los que absorben carbono de forma natural. Sin ellos, el planeta pierde una de sus defensas naturales.</div></div>
+    </div>
+  
+  </div>
+  <div class="pnbadge" style="position:absolute;bottom:26px;left:64px;">PERSPECTIVA DE LA ECOLOGÍA · PÁGINA 11</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PÁGINA 12 — SOLUCIONES DESDE LA ECOLOGÍA
+═══════════════════════════════════════════ -->
+<div class="page p12" data-title="Soluciones Ecológicas">
+  <div class="inner">
+    <div class="devh">
+      <div class="devn">07</div>
+      <div class="devht">
+        <div class="slabel">Desarrollo · Sección VII</div>
+        <div class="stitle">Soluciones desde<br>la Ecología</div>
+        <div class="srule"></div>
+      </div>
+    </div>
+    <p style="font-family:'Lora',serif;font-size:12.5px;color:var(--tm);line-height:1.8;text-align:justify;margin-bottom:16px;">Los problemas que vimos en las páginas anteriores son serios, pero no son sin solución. Lo que hace falta es voluntad: de los gobiernos, de las empresas y también de cada persona. Acá van algunas de las soluciones más importantes que propone la ecología para hacerle frente a esta crisis.</p>
+    <div class="solg">
+      <div class="solcard"><div class="solhdr"><div class="solico">⚡</div><div><div class="solnm">Energías Renovables</div><div class="solcat">Para el cambio climático</div></div></div><div class="solbody">Dejar de quemar petróleo y carbón para generar electricidad y pasarse a la energía solar, eólica o hídrica. Es la solución más importante porque ataca directamente la principal causa del calentamiento.<span class="soltag">Urgente</span></div></div>
+      <div class="solcard"><div class="solhdr"><div class="solico">♻️</div><div><div class="solnm">Reciclar y Reducir</div><div class="solcat">Para los residuos</div></div></div><div class="solbody">No se trata solo de reciclar, sino de producir y consumir menos. Si la basura que generamos se reutiliza o se recicla correctamente, dejamos de necesitar tantos vertederos y quemadores que contaminan.<span class="soltag">Necesario</span></div></div>
+      <div class="solcard"><div class="solhdr"><div class="solico">🌊</div><div><div class="solnm">Tratar las Aguas Residuales</div><div class="solcat">Para el agua</div></div></div><div class="solbody">Ninguna ciudad debería tirar aguas negras a un río sin tratarlas primero. Construir plantas de tratamiento y regular los vertidos industriales es básico para tener agua limpia.<span class="soltag">Básico</span></div></div>
+      <div class="solcard"><div class="solhdr"><div class="solico">🌿</div><div><div class="solnm">Reforestar y Proteger</div><div class="solcat">Para la biodiversidad</div></div></div><div class="solbody">Sembrar árboles, proteger los humedales y recuperar los ecosistemas destruidos. Los bosques no solo absorben CO₂, también regulan el clima local y purifican el agua naturalmente.<span class="soltag">Estratégico</span></div></div>
+      <div class="solcard"><div class="solhdr"><div class="solico">🤝</div><div><div class="solnm">Acuerdos entre Países</div><div class="solcat">A nivel global</div></div></div><div class="solbody">El Protocolo de Montreal demostró que cuando los países se ponen de acuerdo, sí se puede revertir el daño ambiental. Esa misma lógica hay que aplicarla al clima y a los océanos.<span class="soltag">Demostrado</span></div></div>
+      <div class="solcard"><div class="solhdr"><div class="solico">🎓</div><div><div class="solnm">Educación Ambiental</div><div class="solcat">Desde las aulas</div></div></div><div class="solbody">Una persona que entiende cómo funciona el ambiente toma mejores decisiones. Por eso materias como esta son importantes: forman ingenieros y profesionales conscientes de su impacto en el planeta.<span class="soltag">Clave</span></div></div>
+    </div>
+  </div>
+  <div class="pnbadge" style="position:absolute;bottom:26px;left:64px;">PERSPECTIVA DE LA ECOLOGÍA · PÁGINA 12</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PÁGINA 13 — CONCLUSIONES
+═══════════════════════════════════════════ -->
+<div class="page p13" data-title="Conclusiones">
+  <div class="tbar"></div>
+  <div class="inner">
+    <div class="slabel">Reflexiones Finales del Autor</div>
+    <div class="stitle">Conclusiones</div>
+    <div class="srule"></div>
+    <div class="conitms">
+      <div class="coni">
+        <div class="conum">01</div>
+        <div class="coctnt">
+          <div class="cotit">La Ecología como Disciplina Teórica Fundamental</div>
+          <div class="cotxt">Lo primero que aprendí al estudiar esta unidad es que la ecología no es simplemente una lista de problemas ambientales: es una disciplina científica con historia, fundamentos y conceptos propios. Haeckel la nombró, Tansley le dio el ecosistema, Odum le integró la energía y la materia. Sin esa base teórica, no se puede entender por qué los problemas ambientales son tan graves ni cómo abordarlos.</div>
+        </div>
+      </div>
+      <div class="coni">
+        <div class="conum">02</div>
+        <div class="coctnt">
+          <div class="cotit">Todo Está Conectado</div>
+          <div class="cotxt">Lo que más me quedó de esta investigación es que el cambio climático, el efecto invernadero, el ozono, la basura y el agua contaminada no son problemas diferentes: son el mismo problema visto desde distintos ángulos. Los ciclos biogeoquímicos y el flujo de energía que estudia la ecología lo explican todo: si uno se rompe, los demás también se alteran. Por eso no tiene sentido buscar soluciones parciales.</div>
+        </div>
+      </div>
+      <div class="coni">
+        <div class="conum">03</div>
+        <div class="coctnt">
+          <div class="cotit">Sí Se Puede, el Ozono lo Demuestra</div>
+          <div class="cotxt">Cuando estudié el Protocolo de Montreal, vi que cuando los países realmente se organizan y toman decisiones basadas en ciencia, los resultados llegan. La capa de ozono se está recuperando. Eso me parece esperanzador y demuestra que los demás problemas también tienen solución si hay voluntad real de aplicar los principios que la ecología ya tiene muy bien definidos.</div>
+        </div>
+      </div>
+      <div class="coni">
+        <div class="conum">04</div>
+        <div class="coctnt">
+          <div class="cotit">Mi Responsabilidad como Futuro Ingeniero</div>
+          <div class="cotxt">Estudiando Ingeniería de Sistemas, al principio no veía mucha relación con la ecología. Pero ahora entiendo que la tecnología puede ser parte del problema o parte de la solución. Sistemas de monitoreo ambiental, apps para gestión de residuos, plataformas de energía renovable... todo eso lo diseñan ingenieros. Y esos ingenieros podemos ser nosotros.</div>
+        </div>
+      </div>
+    </div>
+  
+  </div>
+  <div style="position:absolute;bottom:26px;left:64px;font-family:'Montserrat',sans-serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(200,168,75,.4);">PERSPECTIVA DE LA ECOLOGÍA · PÁGINA 13</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PÁGINA 14 — CRÉDITOS Y REFERENCIAS
+═══════════════════════════════════════════ -->
+<div class="page p14" data-title="Créditos y Referencias">
+  <div class="band"></div>
+  <div class="inner">
+    <div class="slabel">Reconocimientos y Fuentes</div>
+    <div class="stitle" style="font-family:'Playfair Display',serif;font-size:36px;font-weight:900;color:var(--gd);line-height:1.1;margin-bottom:6px;">Créditos</div>
+    <div class="srule"></div>
+    <div class="csec">
+      <div class="chd">Equipo de Producción</div>
+      <div class="citem"><span class="ckey">Autor / Editor</span><span>Santiago Espinoza — C.I. V-31.842.578</span></div>
+      <div class="citem"><span class="ckey">Carrera y Semestre</span><span>Ingeniería de Sistemas — 6to Trimestre — UBA</span></div>
+      <div class="citem"><span class="ckey">Docente Asesor</span><span>Prof. Richard Rangel — Ecología y Desarrollo Productivo</span></div>
+      <div class="citem"><span class="ckey">Institución</span><span>Universidad Bicentenaria de Aragua — UBA</span></div>
+      <div class="citem"><span class="ckey">Fecha de Publicación</span><span>Mayo 2026 — Período Académico 2026-II</span></div>
+      <div class="citem"><span class="ckey">Diseño Editorial</span><span>Formato digital interactivo con animación — Tamaño Carta</span></div>
+    </div>
+    <div class="csec">
+      <div class="chd">Referencias Bibliográficas (Normas APA 7ma ed.)</div>
+      <div class="ritem">Haeckel, E. (1866). <em>Generelle Morphologie der Organismen: Allgemeine Grundzüge der organischen Formen-Wissenschaft</em>. Georg Reimer.</div>
+      <div class="ritem">Tansley, A. G. (1935). The use and abuse of vegetational concepts and terms. <em>Ecology</em>, <em>16</em>(3), 284–307. https://doi.org/10.2307/1930070</div>
+      <div class="ritem">Odum, E. P. (1971). <em>Fundamentals of Ecology</em> (3.a ed.). W. B. Saunders Company.</div>
+      <div class="ritem">Begon, M., Townsend, C. R., & Harper, J. L. (2006). <em>Ecology: From Individuals to Ecosystems</em> (4.a ed.). Blackwell Publishing.</div>
+      <div class="ritem">IPCC. (2023). <em>Climate Change 2023: Synthesis Report</em>. Intergovernmental Panel on Climate Change. https://www.ipcc.ch/report/ar6/syr/</div>
+      <div class="ritem">UNEP. (2021). <em>Making Peace with Nature: A Scientific Blueprint to Tackle the Climate, Biodiversity and Pollution Emergencies</em>. United Nations Environment Programme. https://www.unep.org/resources/making-peace-nature</div>
+      <div class="ritem">NASA Earth Observatory. (s.f.). <em>The Carbon Cycle</em>. Recuperado el 27 de mayo de 2026, de https://earthobservatory.nasa.gov/features/CarbonCycle</div>
+      <div class="ritem">Concepto.de. (s.f.). <em>Cambio climático: qué es, causas y consecuencias</em>. Recuperado el 22 de mayo de 2026, de https://concepto.de/cambio-climatico/</div>
+      <div class="ritem">Concepto.de. (s.f.). <em>Efecto invernadero: qué es, causas y consecuencias</em>. Recuperado el 22 de mayo de 2026, de https://concepto.de/efecto-invernadero/</div>
+      <div class="ritem">Concepto.de. (s.f.). <em>Calentamiento global: qué es, causas y consecuencias</em>. Recuperado el 22 de mayo de 2026, de https://concepto.de/calentamiento-global/</div>
+      <div class="ritem">Definición.de. (s.f.). <em>Capa de ozono: definición, importancia y concepto</em>. Recuperado el 22 de mayo de 2026, de https://definicion.de/capa-de-ozono/</div>
+      <div class="ritem">Definición.de. (s.f.). <em>Residuo sólido: definición, clasificación y concepto</em>. Recuperado el 22 de mayo de 2026, de https://definicion.de/residuo-solido/</div>
+      <div class="ritem">Wikipedia. (2024). <em>Contaminación hídrica</em>. Recuperado el 22 de mayo de 2026, de https://es.wikipedia.org/wiki/Contaminaci%C3%B3n_h%C3%ADdrica</div>
+      <div class="ritem">Monografías.com. (2011). <em>Contaminación ambiental: ecología</em>. Recuperado el 22 de mayo de 2026, de https://www.monografias.com/trabajos87/contaminacion-ambiental-ecologia/contaminacion-ambiental-ecologia</div>
+    </div>
+    <div class="ubas">
+      <div class="unm">Universidad Bicentenaria de Aragua — UBA</div>
+      <div class="udt">Facultad de Ingeniería · Escuela de Ingeniería de Sistemas<br>Ecología y Desarrollo Productivo · Unidad I · Mayo 2026</div>
+    </div>
+  </div>
+  <div class="pnbadge" style="position:absolute;bottom:26px;left:64px;">PERSPECTIVA DE LA ECOLOGÍA · PÁGINA 14</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PÁGINA 15 — CONTRAPORTADA
+═══════════════════════════════════════════ -->
+<div class="page p15" data-title="Contraportada">
+  <div class="ts"></div>
+  <div class="main">
+    <div class="bg"></div>
+    <div class="p15ring" style="width:580px;height:580px;opacity:.14;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+    <div class="p15ring" style="width:420px;height:420px;opacity:.09;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+    <div class="p15ring" style="width:260px;height:260px;opacity:.07;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+    <div class="p15logo">
+      <div class="lsub">Revista Digital Académica</div>
+      <div class="lt">PERSPECTIVA<br><span>DE LA ECOLOGÍA</span></div>
+      <div class="lsub2">Problemática Ambiental Global</div>
+    </div>
+    <div class="p15div"></div>
+    <div class="p15msg">
+      <p>"El planeta nos está mandando señales desde hace décadas. El problema no es que no sepamos lo que está pasando, el problema es que actuamos como si fuera el problema de otro."</p>
+      <div class="auth">Santiago Espinoza · Editor · UBA · Mayo 2026</div>
+    </div>
+    <div class="p15inf">
+      <div class="p15col"><div class="cl">Autor</div><div class="cn">Santiago Espinoza</div><div class="cs">C.I. V-31.842.578</div></div>
+      <div class="p15sep"></div>
+      <div class="p15col"><div class="cl">Institución</div><div class="cn">Univ. Bicentenaria de Aragua</div><div class="cs">Ing. de Sistemas · 6to Trimestre</div></div>
+      <div class="p15sep"></div>
+      <div class="p15col"><div class="cl">Cátedra</div><div class="cn">Ecología y Des. Productivo</div><div class="cs">Prof. Richard Rangel · 2026</div></div>
+    </div>
+  </div>
+  <div class="p15ftr">PERSPECTIVA DE LA ECOLOGÍA · Volumen I · Edición No. 1 · Mayo 2026 · UBA Venezuela · PÁGINA 15</div>
+</div>
+
+</div><!-- #mag -->
+
+<script>
+(function(){
+  const pages = Array.from(document.querySelectorAll('.page'));
+  const total = pages.length;
+  let cur = 0;
+  let busy = false;
+
+  // Build thumbnails
+  const strip = document.getElementById('pthumbs');
+  pages.forEach((p, i) => {
+    const th = document.createElement('div');
+    th.className = 'th' + (i === 0 ? ' on' : '');
+    th.textContent = i + 1;
+    th.title = p.dataset.title || '';
+    th.onclick = () => goTo(i);
+    strip.appendChild(th);
+  });
+
+  const btnP = document.getElementById('btnPrev');
+  const btnN = document.getElementById('btnNext');
+  const pctr = document.getElementById('pctr');
+  const thumbs = () => strip.querySelectorAll('.th');
+
+  function updateUI(){
+    btnP.disabled = cur === 0;
+    btnN.disabled = cur === total - 1;
+    pctr.textContent = 'Página ' + (cur + 1) + ' / ' + total;
+    thumbs().forEach((t, i) => t.classList.toggle('on', i === cur));
+    // scroll thumb into view
+    const th = thumbs()[cur];
+    if(th) th.scrollIntoView({behavior:'smooth', block:'nearest', inline:'center'});
+  }
+
+  function goTo(idx){
+    if(busy || idx === cur || idx < 0 || idx >= total) return;
+    busy = true;
+    const out = pages[cur];
+    const inn = pages[idx];
+    const dir = idx > cur ? 1 : -1;
+
+    out.classList.remove('fi','fo');
+    out.style.animation = 'none';
+    out.offsetHeight; // reflow
+    out.style.animation = '';
+    out.classList.add('fo');
+
+    setTimeout(() => {
+      out.classList.remove('on','fi','fo');
+      inn.classList.add('on');
+      inn.style.animation = 'none';
+      inn.offsetHeight;
+      inn.style.animation = '';
+      if(dir > 0){
+        inn.style.animationName = 'fi';
+      } else {
+        inn.style.animationName = 'fiR';
+      }
+      inn.style.animationDuration = '0.5s';
+      inn.style.animationTimingFunction = 'cubic-bezier(.23,1,.32,1)';
+      inn.style.animationFillMode = 'both';
+      cur = idx;
+      updateUI();
+      setTimeout(() => { busy = false; }, 550);
+    }, 250);
+  }
+
+  window.go = function(d){ goTo(cur + d); };
+
+  // Keyboard navigation
+  document.addEventListener('keydown', e => {
+    if(e.key === 'ArrowRight' || e.key === 'ArrowDown') go(1);
+    if(e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   go(-1);
+  });
+
+  updateUI();
+})();
+</script>
+</body>
+</html>
